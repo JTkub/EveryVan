@@ -1,0 +1,175 @@
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr;
+  gap: 18px;
+  align-items: start;
+}
+.card-panel {
+  padding: 24px;
+}
+.back-link {
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  margin-bottom: 18px;
+}
+.card-panel h3 {
+  font-size: 17px;
+}
+.selected-trip {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: #f6f8fc;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 18px 0 24px;
+}
+.mini-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #eaf2ff;
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+}
+.selected-trip strong,
+.selected-trip small {
+  display: block;
+}
+.selected-trip strong {
+  font-size: 12px;
+}
+.selected-trip small {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.selected-trip > span {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 800;
+}
+.van-seat-map {
+  max-width: 410px;
+  margin: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  background: #fbfcfe;
+}
+.seat-front {
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  border-bottom: 1px dashed #dce2eb;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+.seat-front span {
+  float: right;
+  color: #aab3c0;
+}
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.seat-button {
+  height: 43px;
+  border-radius: 9px;
+  border: 1px solid #cbd7eb;
+  background: #fff;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.seat-button:hover {
+  border-color: var(--blue);
+}
+.seat-button.selected {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+  box-shadow: 0 5px 12px #2864e83d;
+}
+.seat-button.occupied {
+  background: #edf0f3;
+  color: #b4bcc7;
+  border-color: #edf0f3;
+  cursor: not-allowed;
+}
+.seat-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.seat-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.seat-legend i {
+  width: 10px;
+  height: 10px;
+  border: 1px solid #cbd7eb;
+  border-radius: 3px;
+  background: #fff;
+}
+.seat-legend .selected-dot {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.seat-legend .occupied-dot {
+  background: #edf0f3;
+  border-color: #edf0f3;
+}
+.seat-legend .pending-dot {
+  background: #e8a634;
+  border-color: #e8a634;
+}
+.booking-summary {
+  position: sticky;
+  top: 100px;
+}
+.summary-label {
+  font-size: 10px;
+  color: var(--blue);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.booking-summary h3 {
+  font-size: 20px;
+  margin: 8px 0 18px;
+}
+.summary-row {
+  font-size: 11px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.summary-row span {
+  color: var(--muted);
+}
+.booking-summary .field {
+  margin-top: 17px;
+}
+.total-row {
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding: 17px 0;
+  font-size: 12px;
+}
+.total-row strong {
+  font-size: 19px;
+  color: var(--blue);
+}

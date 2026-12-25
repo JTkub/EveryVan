@@ -49,7 +49,7 @@ def save(name):
 
 def overview():
     start(2000, 1580, 'เว็บของเราเชื่อมกันอย่างไร',
-          'อ่านตามลูกศร = เรียกใช้ / ส่งคำขอ  •  ข้อมูลตอบกลับย้อนเส้นเดิม  •  อิงโค้ด 15 ต.ค. 2026')
+          'อ่านตามลูกศร = เรียกใช้ / ส่งคำขอ  •  ข้อมูลตอบกลับย้อนเส้นเดิม  •  อิงโค้ด 25 ธ.ค. 2026')
     text(80, 277, '01  หน้าจอที่ผู้ใช้เห็น', 28, BLUE, 700)
     text(700, 277, '02  ตัวกลางข้อมูลใน React', 28, BLUE, 700)
     text(1380, 277, '03  ตัวส่งคำขอไปเซิร์ฟเวอร์', 28, BLUE, 700)
@@ -62,10 +62,10 @@ def overview():
     line(112, 541, 518, 541)
     text(112, 584, 'เลือกหน้าจอด้วย active + role', 26, BLUE)
     text(112, 626, 'จองตั๋ว / จัดคิว / คนขับ / บัญชี', 25)
-    text(112, 666, 'หน้าส่วนใหญ่อยู่ใน App.tsx', 25, MUTED)
+    text(112, 666, 'หน้าจออยู่ใน src/view/', 25, MUTED)
 
     rect(700, 310, 530, 380, '#edf4ff', '#c8dafa')
-    text(732, 365, 'src/context/VanContext.tsx', 29, INK, 700)
+    text(732, 365, 'src/context/VanContext/', 29, INK, 700)
     text(732, 417, 'useVan() ให้หน้าเว็บใช้ข้อมูลร่วมกัน', 26)
     text(732, 469, 'ผู้ใช้ • เที่ยวรถ • คนขับ • การจอง', 26)
     text(732, 512, 'ธุรกรรม • แจ้งเตือน', 26)
@@ -75,7 +75,7 @@ def overview():
     text(732, 667, 'ล็อกอินแล้วดึงข้อมูลทุก 5 วินาที', 25, MUTED)
 
     rect(1380, 310, 540, 380, '#edf4ff', '#c8dafa')
-    text(1412, 365, 'src/services/api.ts', 31, INK, 700)
+    text(1412, 365, 'src/services/api/', 31, INK, 700)
     text(1412, 417, 'รวม request() และแปลงข้อมูล', 27)
     text(1412, 469, 'fetch + JSON + Bearer token', 27, BLUE)
     text(1412, 514, 'ปลายทาง /api หรือ VITE_API_URL', 25)
@@ -89,7 +89,7 @@ def overview():
     arrow([(1230, 428), (1380, 428)])
     text(1305, 401, 'api.*', 23, BLUE, anchor='middle')
     arrow([(550, 609), (620, 609), (620, 770), (1650, 770), (1650, 690)], PURPLE, True)
-    text(710, 750, 'เรียก api.ts ตรง: จัดการบัญชี / ผู้ติดตาม / สแกน QR / คิวประจำ', 25, PURPLE)
+    text(710, 750, 'controller เรียก API ตรง: จัดการบัญชี / ผู้ติดตาม / สแกน QR / คิวประจำ', 25, PURPLE)
 
     text(80, 862, '06  งานที่รันเบื้องหลัง', 28, TEAL, 700)
     text(700, 862, '05  ฐานข้อมูลถาวร', 28, TEAL, 700)
@@ -97,7 +97,7 @@ def overview():
     rect(80, 899, 470, 420, '#f0faf7', '#c3e4db')
     text(112, 957, 'api/maintenance.py', 30, INK, 700)
     text(112, 1006, 'scheduler ทำงานทุก 30 วินาที', 25)
-    text(112, 1050, 'เรียก api/recurring.py', 26, TEAL)
+    text(112, 1050, 'เรียก api/model/recurring/', 26, TEAL)
     text(112, 1100, 'สร้างเที่ยวรถในช่วง 7 วัน', 26)
     text(112, 1142, 'ยกเลิกการจองที่หมดเวลา', 25)
     text(112, 1184, 'สร้างแจ้งเตือนก่อนออกเดินทาง', 25)
@@ -116,15 +116,15 @@ def overview():
     text(732, 1269, 'audit_log', 25)
 
     rect(1380, 899, 540, 420, '#f0faf7', '#c3e4db')
-    text(1412, 957, 'api/app.py — Flask API', 30, INK, 700)
+    text(1412, 957, 'api/controller/ — Flask API', 30, INK, 700)
     text(1412, 1006, 'รับ /api/* และตรวจสิทธิ์แต่ละบทบาท', 25)
     text(1412, 1055, 'จอง / จ่าย / ออกตั๋ว / เช็กอิน / จัดคิว', 25)
     text(1412, 1098, 'อ่านและเขียน SQL ผ่าน psycopg', 26, TEAL)
     line(1412, 1126, 1888, 1126, '#c3e4db')
-    text(1412, 1171, 'security.py: รหัสผ่าน + session token', 24)
-    text(1412, 1214, 'recurring.py: สร้าง / ปรับคิวประจำ', 25)
+    text(1412, 1171, 'security/: รหัสผ่าน + session token', 24)
+    text(1412, 1214, 'model/recurring/: สร้าง / ปรับคิวประจำ', 25)
     text(1412, 1260, 'ก่อนรับคำขอมี maintenance ช่วยอีกทาง', 23, MUTED)
-    text(1412, 1297, 'ตรรกะ backend หลักรวมอยู่ในไฟล์นี้', 24, MUTED)
+    text(1412, 1297, 'หนึ่ง endpoint ต่อหนึ่งไฟล์', 24, MUTED)
 
     arrow([(1800, 690), (1800, 899)], TEAL)
     text(1820, 838, 'HTTP', 24, TEAL)
@@ -134,15 +134,15 @@ def overview():
     text(625, 1044, 'SQL', 23, TEAL, anchor='middle')
 
     line(80, 1370, 1920, 1370)
-    text(80, 1423, 'ไฟล์ช่วย: types/domain.ts = รูปแบบข้อมูล  •  utils/date.ts / vehicle.ts = วันที่และความจุรถ', 27)
-    text(80, 1470, 'App.css + index.css = หน้าตาเว็บ  •  public/ = รูปภาพและ favicon', 27, MUTED)
+    text(80, 1423, 'ไฟล์ช่วย: types/ = รูปแบบข้อมูล  •  controller/ = state และ handler  •  utils/ = วันที่ เส้นทาง ความจุรถ', 27)
+    text(80, 1470, 'styles/ + index.css = หน้าตาเว็บ  •  public/ = รูปภาพและ favicon', 27, MUTED)
     text(80, 1535, 'ชำระเงินยังเป็น Demo  •  การจอง ตั๋ว และ QR เช็กอินบันทึกจริงใน PostgreSQL', 27, ORANGE)
     save('everyvan-system-map.svg')
 
 
 def feature_map():
     start(2200, 2250, 'อยากแก้ส่วนไหน ต้องเปิดไฟล์อะไร',
-          'ทุกแถว → src/services/api.ts → Flask api/app.py → PostgreSQL  •  เส้นประ = เรียก API ตรง')
+          'ทุกแถว → src/controller/ → src/services/api/ → Flask api/controller/ → PostgreSQL  •  เส้นประ = เรียก API ตรง')
     rect(80, 252, 2040, 108, '#edf4ff', '#c8dafa')
     text(112, 295, 'จุดประกอบหน้าจอ: App.tsx → VanProvider → Dashboard → AuthView หรือ DashboardContent', 29, INK, 700)
     text(112, 338, 'DashboardContent เลือกหน้าโดย active และ role  •  ภาพรวมแยก passenger / driver / queue / finance / admin', 26, MUTED)
@@ -151,17 +151,17 @@ def feature_map():
     text(1200, 424, 'ทางที่เรียกข้อมูล', 30, INK, 700)
     text(1690, 424, 'API หลัก (ต่อจาก /api)', 28, INK, 700)
     rows = [
-        ('เข้าสู่ระบบ / สมัครสมาชิก', 'AuthView', ['src/view/AuthView.tsx'], ['VanContext', 'login / registerUser'], ['/auth/login', '/auth/register, /auth/session'], False),
-        ('ค้นหาเที่ยวรถ / จอง / จ่าย', 'PassengerOverview · BookingPage', ['src/App.tsx'], ['VanContext', 'bookTicket / confirmPayment'], ['GET /trips', 'POST /bookings, /bookings/:id/pay'], False),
-        ('ตั๋วของฉัน / ยกเลิก / รีวิว', 'TicketsPageV2', ['src/App.tsx'], ['VanContext', 'cancelBooking / addReview'], ['GET /bookings, POST .../cancel', 'POST /drivers/:id/reviews'], False),
-        ('งานคนขับ / สถานะเที่ยว / ผู้โดยสาร', 'DriverOverview · OperationsPage', ['src/App.tsx'], ['VanContext', 'updateVanStatus / board / alight'], ['PATCH /trips/:id/status, /location', 'POST .../board, /alight, /complete'], False),
-        ('จัดคิว / เพิ่มเที่ยว / ปรับเวลา', 'QueueOverview · CreateTripPage · OperationsPage', ['src/App.tsx'], ['VanContext', 'สร้างเที่ยว / ปรับเวลาออก'], ['GET, POST /trips', 'PATCH /trips/:id/time'], False),
-        ('ภาพรวมการเงิน / รายงาน', 'FinanceOverview · ReportsPage', ['src/App.tsx'], ['VanContext.transactions', 'รวมยอดบนเบราว์เซอร์'], ['GET /reports/daily'], False),
-        ('ข้อมูลส่วนตัว / เปลี่ยนรหัสผ่าน', 'ProfilePage', ['src/App.tsx'], ['VanContext', 'แก้โปรไฟล์ / เปลี่ยนรหัสผ่าน'], ['PUT /auth/profile', 'PUT /auth/password'], False),
-        ('จัดการบัญชีพนักงาน / ลูกค้า', 'AdminAccountsPage', ['src/App.tsx'], ['api.admin.* โดยตรง'], ['/admin/users', '/admin/employees'], True),
-        ('สแกนตั๋วและเช็กอิน', 'ScannerPage', ['src/App.tsx'], ['api.scanner.scan โดยตรง', 'เสร็จแล้ว refreshDatabase()'], ['POST /scan', 'paid → boarded ในคำขอเดียว'], True),
-        ('ผู้ติดตามการเดินทาง', 'FollowersPage', ['src/App.tsx'], ['api.followers.* โดยตรง'], ['GET, POST /followers', 'PATCH, DELETE /followers/:id'], True),
-        ('คิวสายประจำอัตโนมัติ', 'RecurringSchedules (อยู่ใน CreateTripPage)', ['src/view/', 'RecurringSchedules.tsx'], ['api.recurring.* โดยตรง', 'เสร็จแล้ว refreshDatabase()'], ['/recurring-schedules', 'GET, POST และ PUT /:id'], True),
+        ('เข้าสู่ระบบ / สมัครสมาชิก', 'AuthView', ['src/view/auth/'], ['VanContext', 'login / registerUser'], ['/auth/login', '/auth/register, /auth/session'], False),
+        ('ค้นหาเที่ยวรถ / จอง / จ่าย', 'PassengerOverview · BookingPage', ['src/view/passenger/', 'src/view/booking/'], ['VanContext', 'bookTicket / confirmPayment'], ['GET /trips', 'POST /bookings, /bookings/:id/pay'], False),
+        ('ตั๋วของฉัน / ยกเลิก / รีวิว', 'TicketsPageV2', ['src/view/tickets/'], ['VanContext', 'cancelBooking / addReview'], ['GET /bookings, POST .../cancel', 'POST /drivers/:id/reviews'], False),
+        ('งานคนขับ / สถานะเที่ยว / ผู้โดยสาร', 'DriverOverview · OperationsPage', ['src/view/driver/', 'src/view/operations/'], ['VanContext', 'updateVanStatus / board / alight'], ['PATCH /trips/:id/status, /location', 'POST .../board, /alight, /complete'], False),
+        ('จัดคิว / เพิ่มเที่ยว / ปรับเวลา', 'QueueOverview · CreateTripPage · OperationsPage', ['src/view/queue/, trips/', 'src/view/operations/'], ['VanContext', 'สร้างเที่ยว / ปรับเวลาออก'], ['GET, POST /trips', 'PATCH /trips/:id/time'], False),
+        ('ภาพรวมการเงิน / รายงาน', 'FinanceOverview · ReportsPage', ['src/view/finance/'], ['VanContext.transactions', 'รวมยอดบนเบราว์เซอร์'], ['GET /reports/daily'], False),
+        ('ข้อมูลส่วนตัว / เปลี่ยนรหัสผ่าน', 'ProfilePage', ['src/view/profile/'], ['VanContext', 'แก้โปรไฟล์ / เปลี่ยนรหัสผ่าน'], ['PUT /auth/profile', 'PUT /auth/password'], False),
+        ('จัดการบัญชีพนักงาน / ลูกค้า', 'AdminAccountsPage', ['src/view/accounts/'], ['api.admin.* โดยตรง'], ['/admin/users', '/admin/employees'], True),
+        ('สแกนตั๋วและเช็กอิน', 'ScannerPage', ['src/view/scanner/'], ['api.scanner.scan โดยตรง', 'เสร็จแล้ว refreshDatabase()'], ['POST /scan', 'paid → boarded ในคำขอเดียว'], True),
+        ('ผู้ติดตามการเดินทาง', 'FollowersPage', ['src/view/followers/'], ['api.followers.* โดยตรง'], ['GET, POST /followers', 'PATCH, DELETE /followers/:id'], True),
+        ('คิวสายประจำอัตโนมัติ', 'RecurringSchedules (อยู่ใน CreateTripPage)', ['src/view/recurring/'], ['api.recurring.* โดยตรง', 'เสร็จแล้ว refreshDatabase()'], ['/recurring-schedules', 'GET, POST และ PUT /:id'], True),
     ]
     for i, (title, comp, files, calls, endpoints, direct) in enumerate(rows):
         y = 463 + i * 142
@@ -178,7 +178,7 @@ def feature_map():
             text(1690, y + 52 + j * 40, s, 22, TEAL)
         arrow([(1100, y + 69), (1170, y + 69)], PURPLE if direct else BLUE, direct)
         arrow([(1587, y + 69), (1660, y + 69)], PURPLE if direct else BLUE, direct)
-    text(80, 2090, 'ส่วนร่วม: Sidebar / Topbar อยู่ใน App.tsx  •  แจ้งเตือนผ่าน VanContext → /notifications และ /notifications/read', 27)
+    text(80, 2090, 'ส่วนร่วม: Sidebar / Topbar อยู่ใน src/view/layout/  •  แจ้งเตือนผ่าน VanContext → /notifications และ /notifications/read', 27)
     text(80, 2140, 'ตั๋วแสดง QR ด้วย qrcode.react  •  Scanner เปิดกล้องและอ่าน QR ด้วย jsqr  •  /scan เช็กอินและบันทึก scanned_at', 27)
     text(80, 2190, 'ตารางนี้จับคู่โค้ดและ API หลักของแต่ละฟีเจอร์ ไม่ใช่ตารางสิทธิ์ของบทบาทหรือรายการ endpoint ทั้งหมด', 26, MUTED)
     save('everyvan-feature-map.svg')

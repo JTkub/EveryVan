@@ -1,0 +1,37 @@
+/* UX and responsive refinements */
+.stat-card {
+  flex-direction: row;
+}
+.muted {
+  font-size: 13px;
+}
+.field label {
+  font-size: 11px;
+}
+.field input,
+.field select,
+.field textarea {
+  font-size: 13px;
+  min-height: 42px;
+}
+.field textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 100px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 11px;
+  color: var(--ink);
+  outline: 0;
+}
+.field textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #2864e815;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #77a4ff;
+  outline-offset: 2px;
+}

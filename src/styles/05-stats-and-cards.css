@@ -1,0 +1,82 @@
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.stat-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  box-shadow: var(--shadow);
+}
+.stat-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+}
+.stat-icon.blue {
+  background: #e9f1ff;
+  color: var(--blue);
+}
+.stat-icon.mint {
+  background: #e6f9f2;
+  color: var(--mint);
+}
+.stat-icon.purple {
+  background: #f0ecff;
+  color: var(--purple);
+}
+.stat-icon.orange {
+  background: #fff3df;
+  color: var(--orange);
+}
+.stat-card span,
+.stat-card strong,
+.stat-card small {
+  display: block;
+}
+.stat-card span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.stat-card strong {
+  font-size: 24px;
+  margin: 4px 0;
+}
+.stat-card small {
+  font-size: 10px;
+  color: #9da7b6;
+}
+.section-head h3 {
+  font-size: 16px;
+  margin-bottom: 3px;
+}
+.text-button {
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.trip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.trip-card,
+.card-panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}

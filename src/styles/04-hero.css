@@ -1,0 +1,67 @@
+.hero-banner {
+  min-height: 260px;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 34px 38px;
+  background: linear-gradient(110deg, #1d4dc1, #2c74df 62%, #56bddf);
+  position: relative;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+}
+.hero-banner h2 {
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+  margin: 7px 0 10px;
+}
+.hero-banner em {
+  font-style: normal;
+  color: #bde7ff;
+}
+.hero-banner p {
+  font-size: 12px;
+  color: #e1efff;
+  margin-bottom: 22px;
+}
+.hero-kicker {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #bde7ff;
+  font-weight: 700;
+}
+.hero-art {
+  position: absolute;
+  right: 4%;
+  bottom: 0;
+  width: 45%;
+  height: 100%;
+  opacity: 0.95;
+}
+.hero-art .sun {
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  background: #ffdd7b;
+  position: absolute;
+  right: 27%;
+  top: 32px;
+  box-shadow: 0 0 0 22px #ffd87520;
+}
+.hero-art .road {
+  position: absolute;
+  bottom: -42px;
+  left: 8%;
+  width: 85%;
+  height: 120px;
+  transform: skew(-18deg);
+  background: #1b4da8;
+  border-top: 2px solid #9fcef3;
+}
+.hero-art svg {
+  position: absolute;
+  right: 28%;
+  bottom: 35px;
+  transform: rotate(-4deg);
+  filter: drop-shadow(0 10px 8px #153d842e);
+}

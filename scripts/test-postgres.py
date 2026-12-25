@@ -26,12 +26,14 @@ try:
     run([str(pg_bin / "initdb.exe"), "-D", str(cluster), "-U", "everyvan_test", "--auth=trust", "--encoding=UTF8", "--locale=C"], stdout=subprocess.DEVNULL)
     run([str(pg_bin / "pg_ctl.exe"), "-D", str(cluster), "-l", str(runtime / "postgres.log"), "-o", f"-h 127.0.0.1 -p {port}", "-w", "start"], stdout=subprocess.DEVNULL)
     started = True
-    env = {**os.environ, "EVERYVAN_TEST_DATABASE_URL": f"postgresql://everyvan_test@127.0.0.1:{port}/postgres", "PYTHONUTF8": "1"}
+    test_url = f"postgresql://everyvan_test@127.0.0.1:{port}/postgres"
+    # DATABASE_URL overrides .env, so nothing in the test process can reach the real database.
+    env = {**os.environ, "EVERYVAN_TEST_DATABASE_URL": test_url, "DATABASE_URL": test_url, "PYTHONUTF8": "1"}
     result = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "api/tests", "-v"], cwd=root, env=env, creationflags=flags, capture_output=True, text=True, encoding="utf-8")
     print(result.stdout, end="")
     print(result.stderr, end="", file=sys.stderr)
     if result.returncode == 0 and "--preview" in sys.argv:
-        os.environ["EVERYVAN_TEST_DATABASE_URL"] = env["EVERYVAN_TEST_DATABASE_URL"]
+        os.environ.update(EVERYVAN_TEST_DATABASE_URL=test_url, DATABASE_URL=test_url)
         sys.path.insert(0, str(root))
         from api.tests.test_runtime_integration import RuntimeTests
         RuntimeTests.setUpClass()
@@ -40,7 +42,7 @@ try:
         booking_id, qr_code = fixture.paid_ticket(fixture.trip())
         print(f"Preview login: dispatcher or driver / integration-password; test ticket QR: {qr_code}", flush=True)
         preview = subprocess.Popen([sys.executable, "api/app.py"], cwd=root,
-                                   env={**env, "DATABASE_URL": env["EVERYVAN_TEST_DATABASE_URL"], "PORT": "5000"},
+                                   env={**env, "PORT": "5000"},
                                    creationflags=flags, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         print("Isolated API preview running on port 5000. Ctrl+C stops it and removes the test cluster.", flush=True)
         preview.wait()

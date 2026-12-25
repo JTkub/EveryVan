@@ -1,0 +1,135 @@
+/* Unified layout system: consistent page edges, card rhythm and control sizing. */
+:root {
+  --page-max: 1240px;
+  --page-gutter: clamp(20px, 3.2vw, 42px);
+  --section-gap: 24px;
+  --card-padding: 24px;
+  --control-height: 44px;
+}
+
+.content-new {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: 32px var(--page-gutter) 56px;
+}
+
+.page-stack,
+.page-stack.narrow {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  gap: var(--section-gap);
+}
+
+.welcome-row,
+.page-intro,
+.section-head {
+  width: 100%;
+  align-items: center;
+}
+
+.card-panel,
+.trip-card,
+.stat-card {
+  min-width: 0;
+  border-radius: var(--radius);
+}
+
+.card-panel,
+.table-panel {
+  width: 100%;
+  padding: var(--card-padding);
+}
+
+.stats-grid,
+.trip-grid,
+.operations-layout,
+.admin-grid {
+  width: 100%;
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+}
+
+.stats-grid > *,
+.trip-grid > *,
+.operations-layout > *,
+.admin-grid > * {
+  height: 100%;
+  min-width: 0;
+}
+
+.stat-card {
+  min-height: 116px;
+  padding: 20px;
+}
+
+.trip-card {
+  min-height: 284px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.trip-card > .btn {
+  width: 100%;
+  margin-top: auto;
+}
+
+.trip-meta {
+  margin-top: auto;
+}
+
+.operations-layout > .card-panel,
+.admin-grid > .card-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.passenger-panel,
+.highlight-panel {
+  min-height: 100%;
+}
+
+.search-panel {
+  width: 100%;
+  padding: 20px;
+}
+
+.search-panel > .field {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.field input,
+.field select,
+.field textarea,
+.schedule-control input {
+  min-height: var(--control-height);
+}
+
+.btn:not(.small) {
+  min-height: var(--control-height);
+}
+
+.center-card {
+  width: 100%;
+}
+
+.profile-form,
+.trip-form,
+.scanner-card {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.form-grid {
+  width: 100%;
+}
+
+.connection-banner {
+  width: auto;
+  max-width: calc(var(--page-max) - (var(--page-gutter) * 2));
+  margin: 16px auto 0;
+}

@@ -1,0 +1,138 @@
+@media (max-width: 1100px) {
+  .account-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .account-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .account-column-heads {
+    display: none;
+  }
+
+  .account-contact {
+    grid-column: 1;
+    padding-left: 51px;
+  }
+
+  .account-meta {
+    grid-column: 2;
+    padding-left: 0;
+    text-align: right;
+  }
+
+  .account-actions {
+    grid-column: 1 / -1;
+    padding-left: 51px;
+  }
+}
+
+@media (max-width: 800px) {
+  .account-page {
+    --account-inset: 18px;
+  }
+
+  .account-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .account-search {
+    width: 100%;
+  }
+
+  .account-filters button {
+    min-height: 44px;
+    flex: 1;
+  }
+
+  .account-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px;
+  }
+
+  .account-role {
+    align-items: flex-end;
+  }
+
+  .password-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .account-form-grid {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .account-form-head {
+    padding: 20px;
+  }
+
+  .account-form .form-actions {
+    padding: 16px 20px;
+  }
+
+  .account-form .form-actions .btn {
+    flex: 1;
+  }
+
+  .account-filters {
+    width: 100%;
+  }
+
+  .account-filters button {
+    padding-inline: 7px;
+  }
+
+  .account-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .account-role,
+  .account-contact,
+  .account-meta,
+  .account-actions {
+    grid-column: 1;
+  }
+
+  .account-role {
+    padding-left: 51px;
+    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .account-contact,
+  .account-meta,
+  .account-actions {
+    padding-left: 51px;
+    text-align: left;
+  }
+
+  .account-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .account-actions .btn.small {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .password-card-head,
+  .password-form-grid {
+    padding-inline: 20px;
+  }
+
+  .profile-password-form .form-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .profile-password-form .form-actions .btn {
+    width: 100%;
+  }
+}

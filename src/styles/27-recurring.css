@@ -1,0 +1,14 @@
+.recurring-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border, #e4e9ef);
+}
+.recurring-row p { margin: 6px 0; }
+.recurring-enabled { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+.recurring-enabled input { width: auto; }
+@media (max-width: 600px) {
+  .recurring-row { align-items: flex-start; flex-direction: column; }
+}

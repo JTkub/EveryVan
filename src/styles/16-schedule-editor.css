@@ -1,0 +1,21 @@
+.schedule-editor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.schedule-editor h3 {
+  font-size: 14px;
+}
+.schedule-control {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.schedule-control input {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px;
+  background: #fff;
+  color: var(--ink);
+}

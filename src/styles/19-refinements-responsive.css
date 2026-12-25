@@ -1,0 +1,151 @@
+.auth-shell {
+  width: 100%;
+  flex: 1;
+}
+.auth-form-wrap {
+  flex-direction: column;
+}
+.auth-success {
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #e7f8f1;
+  color: #168c69;
+  font-size: 11px;
+  margin-bottom: 14px;
+}
+.auth-footer {
+  width: 100%;
+  max-width: 450px;
+}
+.trip-form .form-actions {
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.profile-alert {
+  margin: 18px 28px 0;
+}
+.admin-trip-row:last-child,
+.passenger-row:last-child {
+  border-bottom: 0;
+}
+.table-wrap table {
+  min-width: 650px;
+}
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .schedule-editor {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+  .schedule-editor h3 {
+    width: 100%;
+  }
+  .schedule-control {
+    flex: 1;
+  }
+}
+@media (max-width: 800px) {
+  .sidebar-backdrop.mobile-only {
+    display: block;
+    position: fixed;
+    inset: 0;
+    border: 0;
+    background: #17203366;
+    backdrop-filter: blur(2px);
+    z-index: 45;
+  }
+  .sidebar-new {
+    z-index: 50;
+  }
+  .auth-route {
+    display: none;
+  }
+  .notification-popover {
+    position: fixed;
+    right: 16px;
+    top: 62px;
+  }
+  .admin-trip-row {
+    flex-wrap: wrap;
+  }
+  .admin-progress {
+    order: 5;
+    margin-left: 49px;
+    width: calc(100% - 49px);
+  }
+  .schedule-control {
+    min-width: 100%;
+  }
+  .schedule-control input {
+    flex: 1;
+  }
+  .auth-form-wrap {
+    align-items: center;
+  }
+}
+@media (max-width: 480px) {
+  .content-new {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+  .topbar-new {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+  .top-actions {
+    gap: 7px;
+  }
+  .top-profile {
+    padding-left: 8px;
+  }
+  .welcome-row > .btn,
+  .page-intro > .btn {
+    width: 100%;
+  }
+  .hero-art {
+    display: none;
+  }
+  .hero-banner {
+    min-height: 0;
+  }
+  .hero-banner > div:first-child {
+    position: relative;
+    z-index: 1;
+  }
+  .stepper div {
+    font-size: 0;
+    gap: 3px;
+  }
+  .stepper div span {
+    font-size: 10px;
+  }
+  .selected-trip {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .selected-trip > span {
+    width: 100%;
+    margin-left: 49px;
+  }
+  .confirm-actions {
+    flex-direction: column-reverse;
+  }
+  .confirm-actions .btn {
+    width: 100%;
+  }
+  .action-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .action-buttons .btn {
+    width: 100%;
+  }
+  .auth-two {
+    grid-template-columns: 1fr;
+  }
+  .auth-card {
+    border-radius: 18px;
+  }
+}

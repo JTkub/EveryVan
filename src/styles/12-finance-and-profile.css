@@ -1,0 +1,126 @@
+.highlight-panel {
+  background: linear-gradient(145deg, #2560d8, #52a9ec);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.panel-icon {
+  width: 39px;
+  height: 39px;
+  background: #ffffff25;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+}
+.highlight-panel .eyebrow {
+  color: #cfe7ff;
+}
+.highlight-panel > strong {
+  font-size: 32px;
+}
+.highlight-panel > strong small {
+  font-size: 12px;
+  font-weight: 500;
+}
+.highlight-panel p {
+  font-size: 11px;
+  color: #e5f1ff;
+  margin-bottom: auto;
+}
+.table-panel {
+  padding: 24px;
+}
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+th {
+  text-align: left;
+  padding: 12px 10px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--line);
+}
+td {
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
+}
+td strong,
+td small {
+  display: block;
+}
+td small {
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.profile-form {
+  padding: 0;
+  overflow: hidden;
+}
+.profile-cover {
+  background: linear-gradient(110deg, #e9f2ff, #f8fbff);
+  padding: 26px 28px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+}
+.profile-cover h3 {
+  font-size: 16px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+  padding: 26px 28px;
+}
+.form-actions {
+  border-top: 1px solid var(--line);
+  padding: 17px 28px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+}
+.saved {
+  color: var(--mint);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed #d8e0ec;
+  border-radius: 14px;
+  padding: 34px;
+  grid-column: 1/-1;
+  font-size: 11px;
+}
+.empty-state svg {
+  color: #aec0db;
+  margin-bottom: 8px;
+}
+.alert {
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 11px;
+}
+.alert.error {
+  background: #fff0f0;
+  border: 1px solid #ffd4d4;
+  color: #c65d68;
+}
+.mobile-only {
+  display: none;
+}

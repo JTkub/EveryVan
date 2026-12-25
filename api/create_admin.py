@@ -1,7 +1,11 @@
 """Create the first real administrator, without shipping a preset password."""
 import argparse
 from getpass import getpass
-from .app import app, db, initialize_schema, hash_password
+
+from api.app import app
+from api.model.database.db import db
+from api.model.database.initialize_schema import initialize_schema
+from api.security import hash_password
 
 
 def main():

@@ -1,0 +1,106 @@
+.center-card {
+  max-width: 700px;
+  margin: 10px auto;
+  text-align: center;
+  padding: 48px 30px;
+}
+.center-card h2 {
+  font-size: 25px;
+  margin: 9px 0 6px;
+}
+.confirm-icon,
+.payment-icon,
+.success-icon {
+  margin: auto;
+  width: 57px;
+  height: 57px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+}
+.confirm-icon {
+  background: #e6f9f2;
+  color: var(--mint);
+}
+.payment-icon {
+  background: #fff3df;
+  color: var(--orange);
+}
+.success-icon {
+  background: #dcf8ed;
+  color: var(--mint);
+}
+.confirm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 28px 0;
+  padding: 4px;
+}
+.confirm-grid > div {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.confirm-grid > div:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+.confirm-grid strong {
+  font-size: 12px;
+}
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+}
+.fake-qr {
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 150px;
+  margin: 24px auto 13px;
+  background: repeating-linear-gradient(45deg, #111 0 5px, #fff 5px 10px);
+  border: 10px solid #fff;
+  box-shadow: 0 2px 16px #0001;
+}
+.fake-qr svg {
+  background: #fff;
+  padding: 7px;
+  color: #111;
+}
+.payment-amount {
+  font-size: 27px;
+  display: block;
+  color: var(--blue);
+}
+.booking-code {
+  font-size: 10px;
+  color: var(--muted);
+  display: block;
+  margin: 5px 0 22px;
+}
+.success-card .ticket-preview {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  text-align: left;
+  background: #f7f9fc;
+  border-radius: 12px;
+  margin: 24px auto;
+  padding: 14px;
+  max-width: 470px;
+}
+.ticket-preview > div {
+  padding: 0 20px;
+  border-right: 1px solid var(--line);
+}
+.ticket-preview > div:last-child {
+  border: 0;
+}
+.ticket-preview strong {
+  font-size: 12px;
+}
+.green-text {
+  color: var(--mint);
+}

@@ -4,18 +4,37 @@ import os
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
+from types import SimpleNamespace
+
+from psycopg.conninfo import conninfo_to_dict
 
 
 @unittest.skipUnless(os.getenv("EVERYVAN_TEST_DATABASE_URL"), "Use scripts/test-postgres.py for isolated PostgreSQL integration tests")
 class RuntimeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.api = importlib.import_module("api.app")
-        cls.api.DATABASE_URL = os.environ["EVERYVAN_TEST_DATABASE_URL"]
+        load = importlib.import_module
+        cls.config = load("api.config")
+        cls.config.DATABASE_URL = os.environ["EVERYVAN_TEST_DATABASE_URL"]
+        cls.api = SimpleNamespace(
+            app=load("api.app").app,
+            db=load("api.model.database.db").db,
+            initialize_schema=load("api.model.database.initialize_schema").initialize_schema,
+            disable_default_demo_accounts=load("api.model.account.disable_default_demo_accounts").disable_default_demo_accounts,
+            generate_daily_trips=load("api.model.recurring.generate_daily_trips").generate_daily_trips,
+            origin_boarding_points=load("api.model.journey.origin_boarding_points").origin_boarding_points,
+            BANGKOK=load("api.model.recurring.constants").BANGKOK,
+            hash_password=load("api.security").hash_password,
+        )
         cls.api.app.config.update(TESTING=True)
         with cls.api.app.app_context():
+            # setUp truncates tables: refuse to continue on anything but the disposable database.
+            expected = conninfo_to_dict(os.environ["EVERYVAN_TEST_DATABASE_URL"])
+            actual = cls.api.db().info
+            if (actual.host, str(actual.port), actual.dbname, actual.user) != (expected["host"], str(expected["port"]), expected["dbname"], expected["user"]):
+                raise RuntimeError("Integration tests are not connected to the disposable database")
             cls.api.initialize_schema()
-        cls.api._next_maintenance_at = float("inf")
+        cls.config.next_maintenance_at = float("inf")
 
     def setUp(self):
         self.client = self.api.app.test_client()
@@ -86,7 +105,7 @@ class RuntimeTests(unittest.TestCase):
             with self.api.db().cursor() as c:
                 c.execute("TRUNCATE app_user,route,vehicle,schedule RESTART IDENTITY CASCADE")
                 self.api.db().commit()
-        self.api._schema_ready = False
+        self.config.schema_ready = False
         self.assertEqual(self.client.get("/api/health").status_code, 200)
         self.assertEqual(self.query("SELECT count(*) n FROM app_user")[0]["n"], 0)
         self.assertEqual(self.query("SELECT count(*) n FROM trip")[0]["n"], 0)

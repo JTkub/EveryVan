@@ -1,0 +1,271 @@
+/* Admin account management */
+.account-page {
+  --account-inset: 24px;
+  --account-columns:
+    minmax(210px, 1.45fr) minmax(150px, 0.85fr) minmax(190px, 1.2fr)
+    minmax(160px, 0.9fr) minmax(170px, auto);
+}
+
+.alert.success {
+  background: #e7f8f1;
+  border: 1px solid #bcebdc;
+  color: #168c69;
+}
+
+.account-form {
+  padding: 0;
+  overflow: hidden;
+}
+
+.account-form-head {
+  padding: 22px var(--account-inset);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(110deg, #f3f7ff, #fbfdff);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.account-form-head h3 {
+  margin: 3px 0 4px;
+  font-size: 18px;
+}
+
+.account-form-grid {
+  padding: var(--account-inset);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.account-form > .form-actions {
+  padding-inline: var(--account-inset);
+}
+
+.account-directory {
+  padding: 0;
+  overflow: hidden;
+}
+
+.account-toolbar {
+  padding: 18px var(--account-inset);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.account-search {
+  width: min(460px, 100%);
+  min-height: var(--control-height);
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #f8faff;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+}
+
+.account-search:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #2864e815;
+}
+
+.account-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.account-filters {
+  padding: 4px;
+  border-radius: 11px;
+  background: #f1f4f9;
+  display: flex;
+  gap: 3px;
+}
+
+.account-filters button {
+  min-height: 36px;
+  padding: 8px 13px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.account-filters button.active {
+  background: #fff;
+  color: var(--blue);
+  box-shadow: 0 3px 12px #17203312;
+}
+
+.account-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.account-column-heads {
+  padding: 11px var(--account-inset);
+  border-bottom: 1px solid var(--line);
+  background: #fafbfe;
+  display: grid;
+  grid-template-columns: var(--account-columns);
+  gap: 18px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.account-column-heads span:last-child {
+  text-align: right;
+}
+
+.account-row {
+  min-width: 0;
+  padding: 17px var(--account-inset);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: var(--account-columns);
+  align-items: center;
+  gap: 18px;
+}
+
+.account-row:last-child {
+  border-bottom: 0;
+}
+
+.account-row:hover {
+  background: #fbfcff;
+}
+
+.account-identity {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.account-identity .avatar {
+  flex: 0 0 auto;
+}
+
+.account-identity div,
+.account-contact,
+.account-meta {
+  min-width: 0;
+}
+
+.account-identity strong,
+.account-identity small,
+.account-contact strong,
+.account-contact small,
+.account-meta strong,
+.account-meta small {
+  display: block;
+}
+
+.account-identity strong,
+.account-contact strong,
+.account-meta strong {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-identity small,
+.account-contact small,
+.account-meta small {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.account-role {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.role-badge,
+.account-status,
+.read-only-label {
+  width: fit-content;
+  padding: 5px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.role-badge {
+  background: #edf3ff;
+  color: var(--blue);
+}
+
+.role-badge.passenger {
+  background: #f2edff;
+  color: #7552c8;
+}
+
+.role-badge.driver {
+  background: #e9f8f2;
+  color: #168c69;
+}
+
+.role-badge.admin {
+  background: #fff1e7;
+  color: #bf6c2b;
+}
+
+.account-status.active {
+  color: #168c69;
+}
+
+.account-status.inactive {
+  color: #c65d68;
+}
+
+.account-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.account-actions .btn.small {
+  min-height: 36px;
+  margin-left: 0;
+  white-space: nowrap;
+}
+
+.btn.activate {
+  border: 1px solid #bcebdc;
+  background: #e7f8f1;
+  color: #168c69;
+}
+
+.read-only-label {
+  background: #f1f4f9;
+  color: var(--muted);
+}
+
+.account-loading {
+  padding: 44px 20px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+}

@@ -1,0 +1,89 @@
+.search-panel {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 17px;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+}
+.filter-live {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 13px;
+  border-radius: 10px;
+  background: #e7f8f1;
+  color: #168c69;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+}
+.field {
+  flex: 1;
+}
+.field label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.field input,
+.field select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 9px;
+  padding: 10px 11px;
+  color: var(--ink);
+  font-size: 12px;
+  outline: 0;
+}
+.field input:focus,
+.field select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #2864e815;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.stepper div {
+  font-size: 10px;
+  color: #a5adba;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.stepper div:not(:last-child):after {
+  content: "";
+  width: 25px;
+  border-top: 1px dashed #d6dae2;
+  margin-left: 7px;
+}
+.stepper span {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border: 1px solid #dfe3ea;
+  border-radius: 50%;
+  font-size: 10px;
+}
+.stepper .current {
+  color: var(--blue);
+  font-weight: 700;
+}
+.stepper .current span,
+.stepper .done span {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+.stepper .done {
+  color: var(--mint);
+}

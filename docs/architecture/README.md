@@ -1,35 +1,35 @@
 # EveryVan — แผนผังโค้ดและความเชื่อมโยง
 
-ตรวจจาก source code วันที่ **15 ตุลาคม 2026** แผนผังอธิบาย implementation ในโฟลเดอร์ EveryVan ไม่ใช่ผลตรวจบริการที่กำลังรัน
+ตรวจจาก source code วันที่ **25 ธันวาคม 2026** แผนผังอธิบาย implementation ในโฟลเดอร์ EveryVan ไม่ใช่ผลตรวจบริการที่กำลังรัน
 
 - [ภาพรวมระบบ PNG](everyvan-system-map.png) — หน้าจอ → Context / API client → Flask → PostgreSQL รวม scheduler
 - [จับคู่หน้าจอ–ไฟล์–API PNG](everyvan-feature-map.png) — เปิดไฟล์ไหนเมื่อจะแก้แต่ละฟีเจอร์
 - [ภาพรวม SVG](everyvan-system-map.svg) และ [รายละเอียด SVG](everyvan-feature-map.svg) — ซูมได้โดยตัวหนังสือไม่แตก
 - [Mermaid source](everyvan-system-map.mmd) — สำหรับแก้แผนผังและนำไปใช้ต่อ
 
-ลูกศรแสดงทิศทางเรียกใช้ ส่วนข้อมูลตอบกลับย้อนทางเดิม เส้นประสีม่วงในภาพหมายถึงหน้าที่เรียก api.ts โดยตรง แต่หน้าเหล่านี้ยังอาจอ่านผู้ใช้และเรียก refreshDatabase ผ่าน Context ด้วย
+ลูกศรแสดงทิศทางเรียกใช้ ส่วนข้อมูลตอบกลับย้อนทางเดิม เส้นประสีม่วงในภาพหมายถึงหน้าที่ controller เรียก `services/api` โดยตรง แต่หน้าเหล่านี้ยังอาจอ่านผู้ใช้และเรียก refreshDatabase ผ่าน Context ด้วย
 
 ## จุดอ้างอิงในโค้ด
 
 | ส่วน | Source ที่ตรวจ |
 |---|---|
-| เริ่ม React | `src/main.tsx`, `src/App.tsx` ฟังก์ชัน `App`, `Dashboard`, `DashboardContent` |
-| หน้าจอและเมนูตามบทบาท | `src/App.tsx` ฟังก์ชัน `Sidebar`, `DashboardContent` และ page functions |
-| ล็อกอิน/สมัคร | `src/view/AuthView.tsx` → `VanContext.login/registerUser` |
-| Shared state และ polling | `src/context/VanContext.tsx` → `refreshDatabase`, interval 5000 ms |
-| HTTP และ endpoint mapping | `src/services/api.ts` → `request`, `api` |
-| API ตรง | `AdminAccountsPage`, `FollowersPage`, `ScannerPage` ใน App.tsx และ `src/view/RecurringSchedules.tsx` |
-| Backend และสิทธิ์ | `api/app.py` → `require`, endpoint functions และ `before` |
-| รหัสผ่านและ token | `api/security.py` |
-| ฐานข้อมูล | `api/ticket_schema.sql` และ SQL ใน app.py / recurring.py |
+| เริ่ม React | `src/main.tsx`, `src/App.tsx`, `src/view/layout/` → `Dashboard`, `DashboardContent` |
+| หน้าจอและเมนูตามบทบาท | `src/view/layout/` → `Sidebar`, `CurrentPage`, `src/utils/navigation/` และหน้าใน `src/view/` |
+| ล็อกอิน/สมัคร | `src/view/auth/AuthView.tsx` → `useAuthController` → `login` / `registerUser` |
+| Shared state และ polling | `src/controller/store/` → `useVanStore`, `refreshDatabase`, `useDatabasePolling` (5000 ms) ส่งผ่าน `src/context/VanContext/` |
+| HTTP และ endpoint mapping | `src/services/api/` → `http/request.ts`, `endpoints/` |
+| API ตรง | `useAccountsController`, `useFollowersController`, `useScannerController`, `useRecurringController` ใน `src/controller/pages/` |
+| Backend และสิทธิ์ | `api/controller/` (endpoint), `api/middleware/` → `require`, `before`, `api/model/access/` |
+| รหัสผ่านและ token | `api/security/` |
+| ฐานข้อมูล | `api/ticket_schema.sql` และ SQL ใน `api/controller/` / `api/model/` |
 | งานเบื้องหลัง | `api/maintenance.py` → `run_once`, interval 30 วินาที |
-| คิวสายประจำ | `api/recurring.py` → `generate_daily_trips` |
+| คิวสายประจำ | `api/model/recurring/generate_daily_trips.py` |
 | Proxy / deployment | `vite.config.ts`, `nginx.conf`, `docker-compose.yml` |
-| Types / utility / style | `src/types/domain.ts`, `src/utils/date.ts`, `src/utils/vehicle.ts`, `src/App.css`, `src/index.css` |
+| Types / utility / style | `src/types/`, `src/utils/`, `src/App.css`, `src/styles/`, `src/index.css` |
 
 ## รายละเอียดที่มีผลต่อการอ่านภาพ
 
-- `App.tsx` รวมหลายหน้าจอไว้ในไฟล์เดียว; ชื่ออย่าง BookingPage หรือ ReportsPage เป็นฟังก์ชันในไฟล์นี้ ไม่ใช่ไฟล์แยก
+- หนึ่ง component หรือหนึ่ง endpoint ต่อหนึ่งไฟล์ ชื่อไฟล์ตรงกับชื่อฟังก์ชัน เช่น `src/view/booking/BookingPage.tsx`
 - หน้าเปลี่ยนด้วย React state (`active`) ไม่ได้ใช้ React Router
 - `TicketsPageV2` อ่านตั๋วผ่านข้อมูลจาก `GET /api/bookings` และวาด QR ด้วย `qrcode.react`
 - `ScannerPage` เปิดกล้องและ decode ด้วย `jsqr`; `POST /api/scan` ตรวจตั๋วและเช็กอิน `paid → boarded` พร้อมบันทึก `scanned_at` ใน transaction เดียว

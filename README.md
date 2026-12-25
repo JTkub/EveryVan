@@ -6,6 +6,16 @@
 
 เริ่มที่ [คู่มืออ่านและอธิบายโค้ด](docs/code-guide/README.md) เพื่อไล่การทำงานจากหน้าจอไปถึงฐานข้อมูล พร้อมตัวอย่างเข้าสู่ระบบ จอง ชำระเงิน สแกน QR และคิวอัตโนมัติ
 
+## โครงสร้างโค้ด (MVC)
+
+แยกหนึ่งฟังก์ชันหลักต่อหนึ่งไฟล์ ชื่อไฟล์ตรงกับชื่อฟังก์ชัน
+
+| ชั้น | หน้าเว็บ (`src/`) | API (`api/`) |
+|---|---|---|
+| Model | `types/`, `services/api/`, `utils/` | `model/`, `security/` |
+| View | `view/` แยกโฟลเดอร์ตามหน้า, `styles/` | `view/` จัดรูปข้อมูลก่อนตอบ JSON |
+| Controller | `controller/pages/`, `controller/actions/`, `controller/store/` | `controller/` แยกโฟลเดอร์ตามเรื่อง, `middleware/` |
+
 ค้นตำแหน่งฟังก์ชันและ endpoint ได้ที่ [ดัชนีโค้ดและ API](docs/code-guide/REFERENCE.md) หรือดู [แผนผังความเชื่อมโยงระบบ](docs/architecture/README.md) ประกอบ ดูเอกสารทั้งหมดที่ [docs](docs/README.md)
 
 ## การใช้งานข้อมูลจริง

@@ -2,7 +2,7 @@
 
 คู่มือนี้สำหรับคนที่เปิดโปรเจกต์แล้วเห็นโค้ดหลายพันบรรทัด แต่ยังไม่รู้จะเริ่มอ่านตรงไหน เป้าหมายคืออ่านให้ตามได้ว่า **ผู้ใช้กดอะไร → ฟังก์ชันไหนทำงาน → ส่งข้อมูลไปไหน → บันทึกอะไร → หน้าจอเปลี่ยนอย่างไร** โดยไม่ต้องจำทุกบรรทัด
 
-เนื้อหาอ้างอิงโค้ดในโปรเจกต์วันที่ **15 ตุลาคม 2026** ชื่อฟังก์ชันและตัวอย่างด้านล่างอิง implementation จริง ส่วนโค้ดที่ระบุว่า “ย่อ” ตัดรายละเอียดออกเพื่อช่วยอธิบาย ไม่ใช่โค้ดสำหรับนำไปแทนทั้งฟังก์ชัน
+เนื้อหาอ้างอิงโค้ดในโปรเจกต์วันที่ **25 ธันวาคม 2026** ชื่อฟังก์ชันและตัวอย่างด้านล่างอิง implementation จริง ส่วนโค้ดที่ระบุว่า “ย่อ” ตัดรายละเอียดออกเพื่อช่วยอธิบาย ไม่ใช่โค้ดสำหรับนำไปแทนทั้งฟังก์ชัน
 
 ## สารบัญ
 
@@ -35,19 +35,20 @@ EveryVan เป็นระบบจองตั๋วรถตู้ มีเ�
 เส้นทางที่พบมากที่สุดคือ:
 
 ```text
-หน้าจอใน App.tsx
-  → useVan() / VanContext.tsx
-  → services/api.ts
-  → /api/... ใน api/app.py
+หน้าจอใน src/view/
+  → controller ของหน้าใน src/controller/pages/
+  → useVan() → action ใน src/controller/actions/
+  → src/services/api/endpoints/
+  → /api/... ใน api/controller/
   → PostgreSQL
   → ส่ง JSON กลับมาอัปเดตหน้าจอ
 ```
 
-บางหน้าเรียก `api.ts` โดยตรง ได้แก่ จัดการบัญชี ผู้ติดตาม สแกนตั๋ว และคิวสายประจำ รายละเอียดอยู่ในหัวข้อ 6
+controller ของบางหน้าเรียก `services/api` โดยตรง ได้แก่ จัดการบัญชี ผู้ติดตาม สแกนตั๋ว และคิวสายประจำ รายละเอียดอยู่ในหัวข้อ 6
 
 ![ความเชื่อมโยงระบบ](../architecture/everyvan-system-map.png)
 
-สองไฟล์ที่รวมงานไว้มากคือ `src/App.tsx` และ `api/app.py` ดังนั้นควรอ่านเป็นฟีเจอร์ ไม่จำเป็นต้องอ่านเรียงจากบรรทัดแรกจนถึงบรรทัดสุดท้าย
+โค้ดแยกตามแนว MVC โดยหนึ่งฟังก์ชันหลักอยู่หนึ่งไฟล์ ควรอ่านเป็นฟีเจอร์ เช่น เลือกการจอง แล้วตามจาก View → Controller → Model ไม่จำเป็นต้องเปิดทุกไฟล์
 
 <a id="ลำดับอ่าน"></a>
 ## 2 ลำดับอ่านที่แนะนำ
@@ -55,15 +56,15 @@ EveryVan เป็นระบบจองตั๋วรถตู้ มีเ�
 | ลำดับ | เปิดไฟล์หรือค้นชื่อ | อ่านเพื่อให้ตอบคำถามนี้ได้ |
 |---|---|---|
 | 1 | [src/main.tsx](../../src/main.tsx) | React ถูกติดเข้าหน้า HTML ตรงไหน |
-| 2 | [App และ Dashboard](../../src/App.tsx#L2230) | เว็บเลือกหน้าเข้าสู่ระบบหรือหน้าทำงานอย่างไร |
-| 3 | [DashboardContent](../../src/App.tsx#L2234) | เมนูเปลี่ยนหน้าและบทบาทเลือกภาพรวมอย่างไร |
-| 4 | [types/domain.ts](../../src/types/domain.ts) | Van, Booking, SessionUser และ Transaction มีข้อมูลอะไร |
-| 5 | [VanContext.tsx](../../src/context/VanContext.tsx) | ข้อมูลที่หลายหน้าใช้ร่วมกันเก็บตรงไหน |
-| 6 | [services/api.ts](../../src/services/api.ts) | ชื่อฟังก์ชันหน้าบ้านตรงกับ API ไหน |
-| 7 | เลือกหนึ่งหน้า เช่น [BookingPage](../../src/App.tsx#L534) | ปุ่มแต่ละปุ่มเรียกฟังก์ชันอะไร |
-| 8 | [api/app.py](../../api/app.py) | คำขอนั้นผ่านเงื่อนไขอะไรและเขียนตารางไหน |
+| 2 | [App](../../src/App.tsx) และ [Dashboard](../../src/view/layout/Dashboard.tsx) | เว็บเลือกหน้าเข้าสู่ระบบหรือหน้าทำงานอย่างไร |
+| 3 | [DashboardContent](../../src/view/layout/DashboardContent.tsx) | เมนูเปลี่ยนหน้าอย่างไร แล้วตามต่อที่ `CurrentPage` ว่าบทบาทเลือกภาพรวมอย่างไร |
+| 4 | [types/domain](../../src/types/domain/index.ts) | Van, Booking, SessionUser และ Transaction มีข้อมูลอะไร |
+| 5 | [useVanStore](../../src/controller/store/useVanStore.ts) | ข้อมูลที่หลายหน้าใช้ร่วมกันเก็บตรงไหน |
+| 6 | [services/api](../../src/services/api/index.ts) | ชื่อฟังก์ชันหน้าบ้านตรงกับ API ไหน |
+| 7 | เลือกหนึ่งหน้า เช่น [BookingPage](../../src/view/booking/BookingPage.tsx) | ปุ่มแต่ละปุ่มเรียกฟังก์ชันอะไร |
+| 8 | [api/controller](../../api/controller/__init__.py) | คำขอนั้นผ่านเงื่อนไขอะไรและเขียนตารางไหน |
 | 9 | [ticket_schema.sql](../../api/ticket_schema.sql) | ตารางเชื่อมกันด้วยรหัสอะไร |
-| 10 | [recurring.py](../../api/recurring.py) และ [maintenance.py](../../api/maintenance.py) | อะไรทำงานได้โดยไม่มีคนเปิดหน้าเว็บ |
+| 10 | [generate_daily_trips](../../api/model/recurring/generate_daily_trips.py) และ [maintenance.py](../../api/maintenance.py) | อะไรทำงานได้โดยไม่มีคนเปิดหน้าเว็บ |
 
 รอบแรกอ่านถึงข้อ 6 เพื่อเห็นภาพรวมก่อน รอบที่สองเลือกฟีเจอร์เดียวแล้วตามให้ครบทั้งหน้าบ้านและหลังบ้าน ใช้ [ดัชนีโค้ดและ API](REFERENCE.md) กระโดดไปยังฟังก์ชันที่ต้องการ
 
@@ -75,20 +76,36 @@ EveryVan/
 ├─ index.html                 จุดที่ React เข้าไปแสดงผล
 ├─ src/
 │  ├─ main.tsx                เริ่ม React และแสดง App
-│  ├─ App.tsx                 โครงหน้า เมนู และหน้าจอส่วนใหญ่
-│  ├─ App.css                 รูปแบบของคอมโพเนนต์และหน้าจอ
+│  ├─ App.tsx                 ครอบ Dashboard ด้วย VanProvider
+│  ├─ App.css + styles/       รูปแบบหน้าจอ แบ่งตามส่วน (ลำดับ import มีผล)
 │  ├─ index.css               รูปแบบพื้นฐานร่วมกัน
-│  ├─ view/
-│  │  ├─ AuthView.tsx         เข้าสู่ระบบและสมัครสมาชิก
-│  │  └─ RecurringSchedules.tsx  ฟอร์มและรายการคิวสายประจำ
-│  ├─ context/VanContext.tsx  state และ actions ที่หลายหน้าใช้ร่วมกัน
-│  ├─ services/api.ts         ตัวส่ง HTTP และแปลงข้อมูลตอบกลับ
-│  ├─ types/domain.ts         รูปแบบข้อมูล TypeScript
-│  └─ utils/                 ฟังก์ชันวันที่และความจุรถ
+│  │
+│  ├─ types/                  Model: รูปแบบข้อมูล TypeScript
+│  ├─ services/api/           Model: ส่ง HTTP และแปลงข้อมูลตอบกลับ
+│  │  ├─ endpoints/           หนึ่งไฟล์ต่อหนึ่งคำขอ แยกตามเรื่อง
+│  │  ├─ http/                request, error และสถานะการเชื่อมต่อ
+│  │  ├─ mappers/             แปลง field ของ API เป็น domain types
+│  │  └─ session/             เก็บ session ใน localStorage
+│  ├─ utils/                  Model: ฟังก์ชันช่วย เช่น วันที่ เส้นทาง ความจุรถ
+│  │
+│  ├─ controller/
+│  │  ├─ pages/               Controller: state และ handler ของแต่ละหน้า
+│  │  ├─ actions/             Controller: action กลาง หนึ่งไฟล์ต่อหนึ่ง action
+│  │  └─ store/               Controller: state กลาง โหลดข้อมูล และ session
+│  ├─ context/VanContext/     ส่ง state และ actions ให้ทุกหน้าผ่าน useVan()
+│  │
+│  └─ view/                   View: หนึ่ง component ต่อหนึ่งไฟล์
+│     ├─ layout/ shared/      โครงหน้า เมนู และชิ้นส่วนที่ใช้ซ้ำ
+│     └─ auth/ booking/ tickets/ operations/ scanner/ accounts/ ...
 ├─ api/
-│  ├─ app.py                 Flask endpoints และตรรกะธุรกิจหลัก
-│  ├─ security.py            hash รหัสผ่านและ session token
-│  ├─ recurring.py           ตรวจข้อมูลสายประจำและสร้างเที่ยวรายวัน
+│  ├─ app.py                 สร้าง Flask app แล้วผูก middleware กับ controller
+│  ├─ config.py              ค่าตั้งต้นและสถานะที่ใช้ร่วมกัน
+│  ├─ controller/            Controller: หนึ่ง endpoint ต่อหนึ่งไฟล์ แยกตามเรื่อง
+│  ├─ model/                 Model: ฐานข้อมูล กฎธุรกิจ และสิทธิ์เข้าถึง
+│  ├─ view/                  View: จัดรูปข้อมูลก่อนตอบเป็น JSON
+│  ├─ middleware/            ตรวจสิทธิ์ CORS และงานก่อนรับคำขอ
+│  ├─ common/                ฟังก์ชันช่วยอ่านคำขอและเวลา
+│  ├─ security/              hash รหัสผ่านและ session token
 │  ├─ maintenance.py         วนทำงานเบื้องหลัง
 │  ├─ ticket_schema.sql      โครงสร้างตารางและข้อกำหนดข้อมูล
 │  ├─ create_admin.py        สร้างบัญชีผู้ดูแลเริ่มต้น
@@ -101,9 +118,9 @@ EveryVan/
 └─ docker-compose.yml        เปิด web, api, db และ scheduler
 ```
 
-### หน้าเว็บที่อยู่ใน App.tsx
+### หน้าเว็บที่อยู่ใน src/view
 
-`BookingPage`, `ScannerPage` และ `ReportsPage` เป็นชื่อฟังก์ชันใน `App.tsx` จึงค้นไฟล์ชื่อ `BookingPage.tsx` ไม่พบ ใช้การค้น `function BookingPage` ภายในไฟล์แทน
+ชื่อไฟล์ตรงกับชื่อ component เช่น `BookingPage` อยู่ที่ `src/view/booking/BookingPage.tsx` หน้าใหญ่แบ่งเป็นชิ้นย่อยในโฟลเดอร์เดียวกัน ส่วน state และ handler อยู่ที่ `src/controller/pages/useBookingController.ts`
 
 | กลุ่ม | ฟังก์ชันสำคัญ | สิ่งที่แสดงหรือจัดการ |
 |---|---|---|
@@ -223,7 +240,7 @@ const [active, setActive] = useState<NavKey>("overview");
 
 เมื่อทำ action สำเร็จ หลายฟังก์ชันจะเรียก refresh ทันที และหลังล็อกอินจะมี polling ทุก 5 วินาทีอีกทางหนึ่ง จึงเห็นข้อมูลจากผู้ใช้คนอื่นเปลี่ยนตามหลังช่วงสั้น ๆ โดยไม่มี WebSocket ในเส้นทางนี้
 
-### api.ts คือประตูออกจาก browser
+### services/api คือประตูออกจาก browser
 
 ให้เริ่มอ่านที่ `BASE` และ `request<T>()`:
 
@@ -240,7 +257,7 @@ const [active, setActive] = useState<NavKey>("overview");
 
 ### ชื่อข้อมูลของแต่ละชั้นอาจไม่เหมือนกัน
 
-ดู `mapBooking`, `mapDriver` และ `mapVan` ใน `api.ts` ก่อนสรุปว่าชื่อ field หายไป:
+ดู `mapBooking`, `mapDriver` และ `mapVan` ใน `services/api/mappers/` ก่อนสรุปว่าชื่อ field หายไป:
 
 | ข้อมูลจาก backend | ข้อมูลที่หน้าบ้านใช้ |
 |---|---|
@@ -270,19 +287,19 @@ const [active, setActive] = useState<NavKey>("overview");
 ### ตัวอย่างแรก เข้าสู่ระบบ
 
 ```text
-AuthView.submit
+useAuthController.submit
   → VanContext.login
   → api.auth.login
   → POST /api/auth/login
-  → app.py: login → security.py: check_password
+  → controller/auth/login.py → security/check_password.py
   → auth_session + ข้อมูลผู้ใช้
   → บันทึก session ฝั่ง browser และตั้ง pendingOtpUser
-  → AuthView.submitOtp → VanContext.verifyOtp รับตัวเลขครบ 6 หลัก
+  → useAuthController.submitOtp → VanContext.verifyOtp รับตัวเลขครบ 6 หลัก
   → ตั้ง currentUser และโหลดข้อมูลตามบทบาท
   → Dashboard เปลี่ยนมาแสดง DashboardContent
 ```
 
-`AuthView.submit` อ่านค่าฟอร์ม ตั้ง `busy` และเลือกว่าจะ login หรือ register เมื่อ login สำเร็จ `api.ts` เก็บ token พร้อมผู้ใช้ใน localStorage แล้ว Context รอที่ `pendingOtpUser` จนกว่าจะกรอก OTP ครบ 6 หลัก จึงตั้ง `currentUser` และโหลดข้อมูลตามบทบาท ขั้น OTP เป็นแบบจำลอง รับตัวเลข 0-9 ใดก็ได้ครบ 6 หลัก ไม่มีการส่ง SMS หรือแสดงข้อความ Demo บนหน้าเว็บ รีเฟรชระหว่างรอ OTP ยังต้องยืนยันต่อ
+`useAuthController.submit` อ่านค่าฟอร์ม ตั้ง `busy` และเลือกว่าจะ login หรือ register เมื่อ login สำเร็จ `services/api` เก็บ token พร้อมผู้ใช้ใน localStorage แล้ว Context รอที่ `pendingOtpUser` จนกว่าจะกรอก OTP ครบ 6 หลัก จึงตั้ง `currentUser` และโหลดข้อมูลตามบทบาท ขั้น OTP เป็นแบบจำลอง รับตัวเลข 0-9 ใดก็ได้ครบ 6 หลัก ไม่มีการส่ง SMS หรือแสดงข้อความ Demo บนหน้าเว็บ รีเฟรชระหว่างรอ OTP ยังต้องยืนยันต่อ
 
 Backend ตรวจบัญชีและรหัสผ่านด้วย `check_password` พร้อมตรวจ `is_active` เมื่อผ่านจะสร้าง token แบบสุ่ม เก็บ **hash ของ token** ใน `auth_session` แล้วส่ง token ตัวจริงกลับ browser คำขอถัดไปแนบ token ใน header
 
@@ -307,7 +324,7 @@ BookingPage.createBooking
   → VanContext.bookTicket
   → api.bookings.create
   → POST /api/bookings
-  → app.py: create_booking
+  → controller/bookings/create_booking.py
   → INSERT booking + INSERT payment + audit_log
   → refreshDatabase
   → หน้าแสดงขั้นชำระเงิน
@@ -326,7 +343,7 @@ BookingPage.pay
   → VanContext.confirmPayment
   → api.bookings.pay
   → POST /api/bookings/:id/pay
-  → app.py: pay
+  → controller/bookings/pay.py
   → booking = paid / payment = success / สร้าง ticket และ receipt_no
   → refreshDatabase → GET /api/bookings
   → TicketsPageV2 แสดงข้อมูลและ QR
@@ -346,7 +363,7 @@ ScannerPage เปิดกล้อง
   → ScannerPage.check
   → api.scanner.scan
   → POST /api/scan
-  → app.py: scan
+  → controller/tickets/scan.py
   → ตรวจสิทธิ์ / ตั๋ว / การชำระ / วันเดินทาง / สถานะเที่ยว
   → booking = boarded และ ticket.scanned_at = NOW()
   → refreshDatabase และแสดงผล
@@ -459,7 +476,7 @@ maintenance.py ทุก 30 วินาที
 
 การแก้แม่แบบจะปรับเที่ยวที่ยังเป็น waiting เวลาออกยังอยู่ในอนาคต ไม่มี booking ที่ยังครองที่นั่ง และไม่ได้ถูก override เฉพาะวัน เที่ยวที่มีผู้จองหรือมี override จะถูกคงไว้ การพักและเปิดสายประจำใช้เงื่อนไขปกป้องเที่ยวเช่นกัน และการเปิดกลับอาจเปิดใช้ occurrence เดิมแทนสร้างใหม่
 
-`app.py` มี maintenance ใน `before_request` เป็นทางสำรองด้วย โดยเว้นช่วงภายใน process แต่ละตัว ส่วน scheduler เป็น process แยกที่ยังต้องเปิดไว้เพื่อให้ทำงานต่อเนื่องแม้ไม่มีคำขอจากหน้าเว็บ
+`middleware/before.py` มี maintenance ใน `before_request` เป็นทางสำรองด้วย โดยเว้นช่วงภายใน process แต่ละตัว ส่วน scheduler เป็น process แยกที่ยังต้องเปิดไว้เพื่อให้ทำงานต่อเนื่องแม้ไม่มีคำขอจากหน้าเว็บ
 
 `cleanup_expired` ไม่ได้ทำแค่หมดเวลาจ่าย ยังปล่อย booking ที่ boarded ให้เป็น alighted เมื่อถึง `schedule.arrive_time` ที่กำหนดไว้ ส่วนแจ้งเตือนก่อนออกเดินทางดูช่วง 15 นาทีข้างหน้าและมีเงื่อนไขกันแจ้งซ้ำ
 
@@ -468,19 +485,19 @@ maintenance.py ทุก 30 วินาที
 
 | งานที่ต้องการ | เริ่มอ่าน | อ่านต่อก่อนแก้เสร็จ |
 |---|---|---|
-| ปรับสี ระยะห่าง รูปแบบบัตร | `App.css`, `index.css` และ className ในหน้าเป้าหมาย | หน้าจอบนขนาดจอที่เกี่ยวข้อง |
-| เปลี่ยนช่องสมัครสมาชิก | `AuthView` | `registerUser` → `api.auth.register` → `app.py: register` → schema |
-| เพิ่มหน้าและเมนู | `NavKey`, `Sidebar`, `DashboardContent` ใน App.tsx | role ที่เห็นเมนูและสิทธิ์ backend |
-| แก้การค้นหาเที่ยว | `BookingPage.availableVans` | ข้อมูลจาก `api.vans.list` และ `app.py: trips` |
-| แก้เงื่อนไขการจอง | `BookingPage.createBooking` | `bookTicket` → `api.bookings.create` → `create_booking` → unique index |
+| ปรับสี ระยะห่าง รูปแบบบัตร | `src/styles/`, `index.css` และ className ในหน้าเป้าหมาย | หน้าจอบนขนาดจอที่เกี่ยวข้อง |
+| เปลี่ยนช่องสมัครสมาชิก | `AuthView` | `registerUser` → `api.auth.register` → `controller/auth/register.py` → schema |
+| เพิ่มหน้าและเมนู | `types/navigation.ts`, `utils/navigation/`, `CurrentPage` | role ที่เห็นเมนูและสิทธิ์ backend |
+| แก้การค้นหาเที่ยว | `useBookingController.availableVans` | ข้อมูลจาก `api.vans.list` และ `controller/trips/trips.py` |
+| แก้เงื่อนไขการจอง | `useBookingController.createBooking` | `bookTicket` → `api.bookings.create` → `create_booking` → unique index |
 | แก้ราคาเที่ยว | `CreateTripPage` หรือ `RecurringSchedules` | API สร้างเที่ยว/แม่แบบ, `trip.fare`, SQL สร้าง payment |
-| แก้ความจุรถ | `utils/vehicle.ts` | validation ใน `app.py`, `recurring.py` และ vehicle/seat |
+| แก้ความจุรถ | `utils/vehicle/` | validation ใน `create_trip.py`, `normalize_template.py` และ vehicle/seat |
 | แก้รูปแบบตั๋ว | `TicketsPageV2` | `mapBooking`, SELECT ของ bookings และ QR payload |
-| แก้การสแกน | `ScannerPage.check` และส่วนกล้อง | `api.scanner.scan` → `app.py: scan` |
+| แก้การสแกน | `useScannerController` | `api.scanner.scan` → `controller/tickets/scan.py` |
 | เพิ่มสิทธิ์ให้ทำรายการ | เมนูและเงื่อนไข UI | `@require` และ `can_access_*` / `can_manage_trip` |
-| แก้ข้อมูลรายงาน | `FinanceOverview`, `ReportsPage` | `api.transactions.list` → `app.py: report` |
+| แก้ข้อมูลรายงาน | `FinanceOverview`, `ReportsPage` | `api.transactions.list` → `controller/reports/report.py` |
 | แก้สายประจำ | `RecurringSchedules` | `save_recurring_schedule`, `normalize_template`, `generate_daily_trips` |
-| แก้วันที่หรือวันเดินทางผิด | `utils/date.ts`, helper ใน api.ts | timezone ใน app.py / recurring.py และชนิด TIMESTAMPTZ |
+| แก้วันที่หรือวันเดินทางผิด | `utils/date/`, `services/api/mappers/` | timezone ใน `model/database/db.py`, `model/recurring/` และชนิด TIMESTAMPTZ |
 
 การซ่อนเมนูใน frontend เปลี่ยนสิ่งที่ผู้ใช้เห็น แต่สิทธิ์การทำรายการจริงอยู่ที่ backend การเพิ่มปุ่มให้บทบาทใดจึงต้องตรวจว่าคำขอนั้นผ่านทั้งสองชั้น
 
@@ -492,10 +509,10 @@ maintenance.py ทุก 30 วินาที
 คำสั่งด้านล่างรันจากโฟลเดอร์ EveryVan ใช้ `rg` ถ้ามีติดตั้ง หรือค้นข้อความเดียวกันผ่าน editor ได้
 
 ```powershell
-rg -n 'function BookingPage|const createBooking' src/App.tsx
-rg -n 'bookTicket|confirmPayment' src/context/VanContext.tsx
-rg -n 'bookings:|/bookings|mapBooking' src/services/api.ts
-rg -n 'def create_booking|def pay|def scan' api/app.py
+rg --files src api | rg 'Booking|booking'
+rg -n 'bookTicket|confirmPayment' src/controller
+rg -n '/bookings|mapBooking' src/services/api
+rg -n 'def create_booking|def pay|def scan' api/controller
 rg -n 'CREATE TABLE|CREATE UNIQUE INDEX' api/ticket_schema.sql
 ```
 
@@ -504,8 +521,8 @@ rg -n 'CREATE TABLE|CREATE UNIQUE INDEX' api/ticket_schema.sql
 1. ค้นข้อความที่เห็นบนปุ่มหรือชื่อหน้าใน JSX
 2. ดู `onClick` หรือ `onSubmit` ว่าเรียกฟังก์ชันไหน
 3. อ่าน state ที่ handler ใช้และค่าใหม่ที่ตั้งหลังสำเร็จ
-4. ถ้าเรียก `useVan` ตามไป action ใน Context ถ้าเรียก `api.*` ตามไป api.ts
-5. จด HTTP method กับ path แล้วค้น decorator ใน app.py
+4. ถ้าเรียก `useVan` ตามไป action ใน Context ถ้าเรียก `api.*` ตามไป `services/api/endpoints/`
+5. จด HTTP method กับ path แล้วค้น decorator ใน `api/controller/`
 6. อ่าน `@require`, validation, SQL และจุด commit
 7. ตาม response กลับมาที่ mapper, state และ JSX ที่แสดงผล
 

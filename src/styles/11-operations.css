@@ -1,0 +1,119 @@
+.operations-layout,
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 18px;
+}
+.operation-row,
+.passenger-row,
+.admin-trip-row {
+  width: 100%;
+  border: 1px solid transparent;
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  margin-top: 9px;
+}
+.operation-row {
+  cursor: pointer;
+}
+.operation-row:hover,
+.operation-row.selected {
+  border-color: #b9cffc;
+  background: #f8fbff;
+}
+.operation-row strong,
+.operation-row small,
+.passenger-row strong,
+.passenger-row small,
+.admin-trip-row strong,
+.admin-trip-row small {
+  display: block;
+}
+.operation-row strong,
+.passenger-row strong,
+.admin-trip-row strong {
+  font-size: 11px;
+}
+.operation-row small,
+.passenger-row small,
+.admin-trip-row small {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.operation-row .status-pill {
+  margin-left: auto;
+}
+.passenger-panel {
+  min-height: 320px;
+}
+.passenger-row {
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  margin: 0;
+  padding: 13px 0;
+}
+.passenger-row .status-pill {
+  margin-left: auto;
+}
+.action-bar {
+  background: #eaf2ff;
+  border: 1px solid #d7e5ff;
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.action-bar strong,
+.action-bar span {
+  display: block;
+}
+.action-bar strong {
+  font-size: 12px;
+}
+.action-bar span {
+  font-size: 10px;
+  margin-top: 4px;
+}
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+.admin-grid {
+  grid-template-columns: 1.45fr 0.55fr;
+}
+.admin-trip-row {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  margin: 0;
+}
+.admin-trip-row .status-pill {
+  margin-left: auto;
+}
+.admin-progress {
+  margin-left: auto;
+  width: 110px;
+}
+.admin-progress span {
+  font-size: 9px;
+  color: var(--muted);
+}
+.admin-progress div {
+  height: 5px;
+  background: #e8edf5;
+  border-radius: 5px;
+  margin-top: 6px;
+}
+.admin-progress i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  border-radius: 5px;
+}

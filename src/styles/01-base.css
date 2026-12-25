@@ -1,0 +1,20 @@
+:root {
+  --ink: #172033;
+  --muted: #768196;
+  --line: #e7ebf2;
+  --surface: #fff;
+  --bg: #f6f8fb;
+  --blue: #2864e8;
+  --blue-dark: #174bc2;
+  --mint: #22b486;
+  --purple: #7b61d9;
+  --orange: #f6a63a;
+  --red: #e96868;
+  --shadow: 0 12px 35px rgba(32, 48, 78, 0.07);
+  --radius: 18px;
+}
+button,
+input,
+select {
+  font: inherit;
+}
