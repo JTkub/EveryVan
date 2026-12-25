@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useVan } from "../../context/VanContext";
 import { bangkokDateInput } from "../../utils/date";
+import { findOwnDriver } from "../../utils/driver/findOwnDriver";
 import { tripStops } from "../../utils/journey";
 
 /** เที่ยวรถที่เลือก ผู้โดยสาร จุดรับ–ส่ง เวลา และการแจ้งเหตุ */
@@ -30,11 +31,7 @@ export function useOperationsController() {
   const [error, setError] = useState("");
   const [busyAction, setBusyAction] = useState("");
   const isDriver = currentUser?.role === "driver";
-  const driverRecord = drivers.find(
-    (driver) =>
-      driver.phone === currentUser?.profile.phone ||
-      driver.name === currentUser?.profile.name,
-  );
+  const driverRecord = findOwnDriver(drivers, currentUser);
   const assigned = isDriver
     ? vans.filter((v) => !driverRecord || v.driverId === driverRecord.id)
     : vans;

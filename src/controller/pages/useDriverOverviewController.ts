@@ -1,12 +1,9 @@
 import { useVan } from "../../context/VanContext";
+import { findOwnDriver } from "../../utils/driver/findOwnDriver";
 
 export function useDriverOverviewController() {
   const { currentUser, drivers, vans, bookings } = useVan();
-  const driver = drivers.find(
-    (item) =>
-      item.phone === currentUser?.profile.phone ||
-      item.name === currentUser?.profile.name,
-  );
+  const driver = findOwnDriver(drivers, currentUser);
   const assigned = vans.filter((van) => !driver || van.driverId === driver.id);
   const activeTrips = assigned.filter((van) => van.status !== "Completed");
   const passengerBookings = bookings.filter(

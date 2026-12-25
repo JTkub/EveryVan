@@ -2,6 +2,8 @@ import psycopg
 from flask import jsonify
 
 from api.common.body import body
+from api.common.is_photo import is_photo
+from api.common.is_username import is_username
 from api.controller.admin.blueprint import admin_bp
 from api.middleware.require import require
 from api.model.account.constants import EMPLOYEE_ROLES
@@ -26,6 +28,10 @@ def create_employee():
         return jsonify(error="เลือกบทบาทพนักงานไม่ถูกต้อง"), 400
     if not name or not username or not email or not password:
         return jsonify(error="กรุณากรอกชื่อ ชื่อผู้ใช้ อีเมล และรหัสผ่านให้ครบ"), 400
+    if not is_username(username):
+        return jsonify(error="ชื่อผู้ใช้ต้องไม่มีช่องว่างหรือเครื่องหมาย @"), 400
+    if not is_photo(d.get("photo")):
+        return jsonify(error="กรุณาอัปโหลดไฟล์รูปภาพ"), 400
     if len(password) < 8:
         return jsonify(error="รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร"), 400
     employee_id = str(d.get("employeeId", "")).strip()

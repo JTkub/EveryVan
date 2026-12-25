@@ -1,6 +1,7 @@
 from flask import jsonify
 
 from api.common.body import body
+from api.common.text import text
 from api.controller.trips.blueprint import trips_bp
 from api.middleware.require import require
 from api.model.access.can_manage_trip import can_manage_trip
@@ -15,7 +16,7 @@ from api.model.session.current_user import current_user
 def trip_status(trip_id):
     if not can_manage_trip(trip_id, current_user()):
         return jsonify(error="คุณไม่มีสิทธิ์จัดการเที่ยวรถนี้"), 403
-    value = body().get("status", "waiting").lower()
+    value = text(body(), "status").lower()
     if value not in ("waiting", "travelling", "departed", "accident", "completed"):
         return jsonify(error="สถานะเที่ยวรถไม่ถูกต้อง"), 400
     with db().cursor() as c:

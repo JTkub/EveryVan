@@ -2,6 +2,9 @@ import psycopg
 from flask import jsonify
 
 from api.common.body import body
+from api.common.is_photo import is_photo
+from api.common.is_thai_id import is_thai_id
+from api.common.is_username import is_username
 from api.controller.admin.blueprint import admin_bp
 from api.middleware.require import require
 from api.model.account.constants import EMPLOYEE_ROLES
@@ -36,6 +39,10 @@ def update_managed_user(user_id):
     parts = name.split(" ", 1)
     if not name or not username or not email:
         return jsonify(error="กรุณากรอกชื่อ ชื่อผู้ใช้ และอีเมลให้ครบ"), 400
+    if username != target["username"] and not is_username(username):
+        return jsonify(error="ชื่อผู้ใช้ต้องไม่มีช่องว่างหรือเครื่องหมาย @"), 400
+    if d.get("photo") != target["photo"] and not is_photo(d.get("photo")):
+        return jsonify(error="กรุณาอัปโหลดไฟล์รูปภาพ"), 400
     active = d.get("isActive", target["isActive"])
     if not isinstance(active, bool):
         return jsonify(error="สถานะบัญชีไม่ถูกต้อง"), 400
@@ -45,7 +52,7 @@ def update_managed_user(user_id):
     employee_id = str(d.get("employeeId", target["employeeId"])).strip()
     license_id = str(d.get("licenseId", target["licenseId"])).strip()
     thai_id = str(d.get("thaiId", target["thaiId"])).strip()
-    if is_customer and thai_id and (not thai_id.isdigit() or len(thai_id) != 13):
+    if is_customer and thai_id and not is_thai_id(thai_id):
         return jsonify(error="เลขบัตรประชาชนต้องเป็นตัวเลข 13 หลัก"), 400
     if not is_customer and role == "driver" and not license_id:
         return jsonify(error="กรุณาระบุเลขใบอนุญาตขับรถ"), 400

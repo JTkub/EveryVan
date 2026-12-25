@@ -55,6 +55,18 @@ python -m api.create_admin --username owner --email owner@example.com --name "�
 - ต้องเปิด background scheduler ไว้เพื่อสร้างคิวโดยไม่ต้องมีคนเปิดเว็บ: `npm start` เปิด API เว็บ และ scheduler หรือ `npm run scheduler` แยกต่างหาก Docker Compose มีบริการ `scheduler` ให้แล้ว
 - State diagrams อยู่ใน `state-diagrams/` ดูรายการเปลี่ยนแปลงใน `state-diagrams/README.md`
 
+## ความปลอดภัย
+
+- เข้าสู่ระบบผิดเกิน 10 ครั้งใน 5 นาที (นับต่อบัญชีและ IP) ต้องรอก่อนลองใหม่ การสมัคร การส่งคำขอติดตาม และการเปลี่ยนรหัสผ่านจำกัดจำนวนครั้งเช่นกัน ตัวนับอยู่ในหน่วยความจำ จึงต้องรัน API แบบ process เดียว (`--workers 1`)
+- ผู้โดยสารหนึ่งบัญชีถือที่นั่งรอชำระเงินได้พร้อมกันไม่เกิน 5 ที่
+- `/api/drivers` และ `/api/trips` เปิดสาธารณะ จึงไม่ส่งเบอร์โทรและเลขใบขับขี่ รหัส QR ส่งให้เฉพาะเจ้าของตั๋ว
+- Security headers ของเว็บอยู่ใน `nginx-security-headers.conf` ถ้าเปลี่ยน `VITE_API_URL` เป็นโดเมนอื่น ต้องเพิ่มโดเมนนั้นใน `connect-src`
+- ใน Docker พอร์ต API (5000) เปิดเฉพาะในเครื่อง เครื่องอื่นเข้าผ่านเว็บพอร์ต 8000 เมื่อรัน API ตรง ๆ ค่าเริ่มต้นคือ `127.0.0.1` เปลี่ยนได้ด้วย `HOST`
+- `TRUSTED_PROXIES` คือจำนวน proxy ที่อยู่หน้า API ตั้งไว้ 1 ใน Docker ถ้าไม่มี proxy ให้คงค่า 0
+- ก่อนเปิดใช้งานผ่านอินเทอร์เน็ต ต้องใช้ HTTPS และเปลี่ยน OTP กับการชำระเงินจากแบบจำลองเป็นของจริง
+
+เทสต์จำลองการโจมตีอยู่ใน `api/tests/security_attacks.py` รันพร้อม `npm run test:smoke`
+
 ## ทดสอบ
 
 `npm run check` ตรวจ lint, frontend tests, build และ Python unit tests

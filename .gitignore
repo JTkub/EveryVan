@@ -41,3 +41,7 @@ __pycache__/
 !.env.example
 .venv/
 venv/
+
+# Database dumps contain personal data.
+backups/
+*.dump

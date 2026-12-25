@@ -94,3 +94,19 @@ describe("API requires the real server", () => {
     expect(apiStatus.get()).toBe("online");
   });
 });
+
+describe("stored session", () => {
+  it("keeps only the token on the device, never personal data", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async () => new Response(JSON.stringify({
+      token: "secret-token",
+      user: { username: "pat", role: "passenger", profile: { name: "Pat", thaiId: "1234567890123", phone: "0811111111" } },
+    }), { status: 200 })));
+    const { api } = await import("./api");
+    const session = await api.auth.login("pat", "password");
+    expect(session.user.profile.thaiId).toBe("1234567890123");
+    expect(JSON.parse(localStorage.getItem("everyvan_api_session")!)).toEqual({ token: "secret-token" });
+    await api.bookings.list().catch(() => undefined);
+    const headers = vi.mocked(fetch).mock.calls[1][1]!.headers as Headers;
+    expect(headers.get("Authorization")).toBe("Bearer secret-token");
+  });
+});

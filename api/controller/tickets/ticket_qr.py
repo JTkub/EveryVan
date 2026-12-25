@@ -3,6 +3,7 @@ import json
 
 import qrcode
 from flask import Response, jsonify
+from qrcode.image.pure import PyPNGImage
 
 from api.controller.tickets.blueprint import tickets_bp
 from api.middleware.require import require
@@ -24,8 +25,9 @@ def ticket_qr(ticket_id):
     image = qrcode.make(
         json.dumps(
             {"ticket_id": ticket_id, "qr_code": t["qr_code"]}, separators=(",", ":")
-        )
+        ),
+        image_factory=PyPNGImage,
     )
     out = io.BytesIO()
-    image.save(out, format="PNG")
+    image.save(out)
     return Response(out.getvalue(), mimetype="image/png")

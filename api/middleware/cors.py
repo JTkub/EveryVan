@@ -13,7 +13,6 @@ def cors(r):
     r.headers["X-Content-Type-Options"] = "nosniff"
     r.headers["X-Frame-Options"] = "DENY"
     r.headers["Referrer-Policy"] = "same-origin"
-    r.headers["Cache-Control"] = (
-        "no-store" if request.path.startswith("/api/auth") else "private, max-age=0"
-    )
+    r.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
+    r.headers["Cache-Control"] = "no-store"
     return r

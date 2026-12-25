@@ -2,6 +2,9 @@ import psycopg
 from flask import jsonify
 
 from api.common.body import body
+from api.common.is_email import is_email
+from api.common.is_thai_id import is_thai_id
+from api.common.text import text
 from api.controller.auth.blueprint import auth_bp
 from api.middleware.require import require
 from api.model.audit.audit import audit
@@ -14,9 +17,13 @@ from api.view.public_user import public_user
 @require()
 def profile():
     d = body()
-    p = str(d.get("name", "")).split(" ", 1)
-    thai_id = str(d.get("thaiId", "")).strip()
-    if thai_id and (not thai_id.isdigit() or len(thai_id) != 13):
+    name = text(d, "name").strip()
+    p = name.split(" ", 1)
+    email = text(d, "email").strip().lower()
+    thai_id = text(d, "thaiId").strip()
+    if not name or not is_email(email):
+        return jsonify(error="กรุณาระบุชื่อและอีเมลให้ถูกต้อง"), 400
+    if thai_id and not is_thai_id(thai_id):
         return jsonify(error="เลขบัตรประชาชนต้องเป็นตัวเลข 13 หลัก"), 400
     try:
         with db().cursor() as c:
@@ -27,7 +34,7 @@ def profile():
                     p[1] if len(p) > 1 else "-",
                     d.get("dob") or None,
                     d.get("phone"),
-                    d.get("email"),
+                    email,
                     uid(),
                 ),
             )

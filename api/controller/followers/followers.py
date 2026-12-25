@@ -10,9 +10,10 @@ from api.model.session.uid import uid
 @require()
 def followers():
     user_id = uid()
+    # ชื่อเจ้าของเบอร์เปิดเผยหลังเขาตอบรับแล้วเท่านั้น ไม่เช่นนั้นใครก็สุ่มเบอร์เพื่อหาชื่อคนได้
     with db().cursor() as c:
         c.execute(
-            "SELECT f.follower_id id,u.first_name||' '||u.last_name name,u.phone,f.relationship,f.follower_status status FROM travel_follower f JOIN app_user u ON u.user_id=f.follower_user_id WHERE f.passenger_user_id=%s ORDER BY f.created_at DESC",
+            "SELECT f.follower_id id,CASE WHEN f.follower_status='accepted' THEN u.first_name||' '||u.last_name ELSE 'เบอร์ลงท้าย '||COALESCE(RIGHT(u.phone,4),'-') END name,CASE WHEN f.follower_status='accepted' THEN u.phone END phone,f.relationship,f.follower_status status FROM travel_follower f JOIN app_user u ON u.user_id=f.follower_user_id WHERE f.passenger_user_id=%s ORDER BY f.created_at DESC",
             (user_id,),
         )
         outgoing = c.fetchall()

@@ -11,7 +11,7 @@ def trips():
     u = current_user()
     with db().cursor() as c:
         c.execute(
-            "SELECT t.trip_id,t.trip_status,t.current_stop,t.current_stop_updated_at,t.drop_off_points,t.fare,r.origin,r.destination,s.departure_time,s.arrive_time,v.vehicle_type,v.license_plate,v.total_seats,d.driver_id,d.user_id driver_user_id,d.name driver_name,d.photo,d.license_id,COALESCE(array_agg(b.seat_number) FILTER(WHERE b.booking_status NOT IN ('cancelled','completed','alighted')),ARRAY[]::text[]) occupied,COALESCE(array_agg(b.seat_number) FILTER(WHERE b.booking_status='pending'),ARRAY[]::text[]) pending FROM trip t JOIN route r USING(route_id) JOIN schedule s USING(schedule_id) JOIN vehicle v USING(vehicle_id) JOIN driver d USING(driver_id) LEFT JOIN booking b USING(trip_id) WHERE s.active_status GROUP BY t.trip_id,t.trip_status,t.current_stop,t.current_stop_updated_at,t.drop_off_points,t.fare,r.origin,r.destination,s.departure_time,s.arrive_time,v.vehicle_type,v.license_plate,v.total_seats,d.driver_id,d.user_id,d.name,d.photo,d.license_id ORDER BY s.departure_time"
+            "SELECT t.trip_id,t.trip_status,t.current_stop,t.current_stop_updated_at,t.drop_off_points,t.fare,r.origin,r.destination,s.departure_time,s.arrive_time,v.vehicle_type,v.license_plate,v.total_seats,d.driver_id,d.user_id driver_user_id,d.name driver_name,d.photo,COALESCE(array_agg(b.seat_number) FILTER(WHERE b.booking_status NOT IN ('cancelled','completed','alighted')),ARRAY[]::text[]) occupied,COALESCE(array_agg(b.seat_number) FILTER(WHERE b.booking_status='pending'),ARRAY[]::text[]) pending FROM trip t JOIN route r USING(route_id) JOIN schedule s USING(schedule_id) JOIN vehicle v USING(vehicle_id) JOIN driver d USING(driver_id) LEFT JOIN booking b USING(trip_id) WHERE s.active_status GROUP BY t.trip_id,t.trip_status,t.current_stop,t.current_stop_updated_at,t.drop_off_points,t.fare,r.origin,r.destination,s.departure_time,s.arrive_time,v.vehicle_type,v.license_plate,v.total_seats,d.driver_id,d.user_id,d.name,d.photo ORDER BY s.departure_time"
         )
         out = []
         for x in c.fetchall():
@@ -47,7 +47,6 @@ def trips():
                     "driver": {
                         "name": x["driver_name"],
                         "photo": x["photo"],
-                        "licenseNo": x["license_id"],
                     },
                 }
             )

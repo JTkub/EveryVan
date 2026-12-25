@@ -299,7 +299,7 @@ useAuthController.submit
   → Dashboard เปลี่ยนมาแสดง DashboardContent
 ```
 
-`useAuthController.submit` อ่านค่าฟอร์ม ตั้ง `busy` และเลือกว่าจะ login หรือ register เมื่อ login สำเร็จ `services/api` เก็บ token พร้อมผู้ใช้ใน localStorage แล้ว Context รอที่ `pendingOtpUser` จนกว่าจะกรอก OTP ครบ 6 หลัก จึงตั้ง `currentUser` และโหลดข้อมูลตามบทบาท ขั้น OTP เป็นแบบจำลอง รับตัวเลข 0-9 ใดก็ได้ครบ 6 หลัก ไม่มีการส่ง SMS หรือแสดงข้อความ Demo บนหน้าเว็บ รีเฟรชระหว่างรอ OTP ยังต้องยืนยันต่อ
+`useAuthController.submit` อ่านค่าฟอร์ม ตั้ง `busy` และเลือกว่าจะ login หรือ register เมื่อ login สำเร็จ `services/api` เก็บเฉพาะ token ใน localStorage แล้ว Context รอที่ `pendingOtpUser` จนกว่าจะกรอก OTP ครบ 6 หลัก จึงตั้ง `currentUser` และโหลดข้อมูลตามบทบาท ขั้น OTP เป็นแบบจำลอง รับตัวเลข 0-9 ใดก็ได้ครบ 6 หลัก ไม่มีการส่ง SMS หรือแสดงข้อความ Demo บนหน้าเว็บ รีเฟรชระหว่างรอ OTP ยังต้องยืนยันต่อ
 
 Backend ตรวจบัญชีและรหัสผ่านด้วย `check_password` พร้อมตรวจ `is_active` เมื่อผ่านจะสร้าง token แบบสุ่ม เก็บ **hash ของ token** ใน `auth_session` แล้วส่ง token ตัวจริงกลับ browser คำขอถัดไปแนบ token ใน header
 

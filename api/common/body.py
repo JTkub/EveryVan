@@ -2,4 +2,5 @@ from flask import request
 
 
 def body():
-    return request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    return data if isinstance(data, dict) else {}

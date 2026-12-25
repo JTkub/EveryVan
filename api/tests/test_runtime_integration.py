@@ -8,9 +8,12 @@ from types import SimpleNamespace
 
 from psycopg.conninfo import conninfo_to_dict
 
+from api.model.rate_limit import store as rate_limits
+from api.tests.security_attacks import SecurityAttackTests
+
 
 @unittest.skipUnless(os.getenv("EVERYVAN_TEST_DATABASE_URL"), "Use scripts/test-postgres.py for isolated PostgreSQL integration tests")
-class RuntimeTests(unittest.TestCase):
+class RuntimeTests(SecurityAttackTests, unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         load = importlib.import_module
@@ -37,6 +40,7 @@ class RuntimeTests(unittest.TestCase):
         cls.config.next_maintenance_at = float("inf")
 
     def setUp(self):
+        rate_limits.attempts.clear()
         self.client = self.api.app.test_client()
         self.tokens = {}
         self.users = {}

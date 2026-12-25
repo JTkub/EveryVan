@@ -15,7 +15,7 @@ export function PasswordField({ auth }: { auth: AuthController }) {
           autoComplete={
             mode === "login" ? "current-password" : "new-password"
           }
-          minLength={4}
+          minLength={mode === "login" ? undefined : 8}
           required
         />
         <button

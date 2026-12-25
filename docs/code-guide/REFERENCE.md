@@ -139,6 +139,8 @@
 | [uid](../../api/model/session/uid.py) | ตรวจ session hash วันหมดอายุ และบัญชียัง active |
 | [current_user](../../api/model/session/current_user.py) | โหลดบัญชีของ session ที่ตรวจแล้ว |
 | [require](../../api/middleware/require.py) | decorator ตรวจล็อกอินและบทบาท |
+| [take_attempt](../../api/model/rate_limit/take_attempt.py) | จำกัดจำนวนครั้ง เช่น การเดารหัสผ่าน |
+| [invalid_data](../../api/middleware/invalid_data.py) | ตอบ 400 เมื่อฐานข้อมูลไม่รับค่าที่ส่งมา |
 | [can_access_ticket](../../api/model/access/can_access_ticket.py) | สิทธิ์เข้าถึงตั๋ว |
 | [can_access_booking](../../api/model/access/can_access_booking.py) | สิทธิ์เข้าถึง booking |
 | [can_manage_trip](../../api/model/access/can_manage_trip.py) | สิทธิ์จัดการเที่ยวรถ |

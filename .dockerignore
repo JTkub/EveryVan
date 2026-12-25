@@ -5,3 +5,6 @@ dist
 *.md
 .env*
 .DS_Store
+
+backups
+*.dump

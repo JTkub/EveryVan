@@ -12,6 +12,9 @@ from api.model.journey.route_stops import route_stops
 from api.model.recurring.lock_generation import lock_generation
 from api.model.session.uid import uid
 
+# กันบัญชีเดียวกดจองค้างไว้จนเต็มคัน
+MAX_UNPAID_SEATS = 5
+
 
 @bookings_bp.post("/api/bookings")
 @require("passenger")
@@ -38,6 +41,12 @@ def create_booking():
                 p = c.fetchone()
                 if not p:
                     return jsonify(error="ไม่พบข้อมูลผู้โดยสาร"), 400
+                c.execute(
+                    "SELECT COUNT(*) held FROM booking WHERE passenger_id=%s AND booking_status='pending' AND expires_at>NOW()",
+                    (p["passenger_id"],),
+                )
+                if c.fetchone()["held"] >= MAX_UNPAID_SEATS:
+                    return jsonify(error=f"คุณมีที่นั่งรอชำระเงินครบ {MAX_UNPAID_SEATS} ที่แล้ว กรุณาชำระเงินหรือยกเลิกก่อนจองเพิ่ม"), 429
                 c.execute(
                     "SELECT t.schedule_id,t.fare,t.trip_status,t.drop_off_points,t.current_stop,r.origin,r.destination,v.total_seats,s.active_status,s.departure_time FROM trip t JOIN route r USING(route_id) JOIN vehicle v USING(vehicle_id) JOIN schedule s USING(schedule_id) WHERE t.trip_id=%s FOR UPDATE",
                     (trip_id,),

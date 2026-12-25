@@ -1,4 +1,5 @@
 import json
+import math
 
 import psycopg
 from flask import jsonify
@@ -39,7 +40,7 @@ def create_trip():
         driver_id = int(d.get("driver_id"))
         vehicle_id = int(raw_vehicle_id) if raw_vehicle_id not in (None, "") else None
         fare = float(d.get("price", 220))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return jsonify(error="ข้อมูลคนขับ จำนวนที่นั่ง หรือค่าโดยสารไม่ถูกต้อง"), 400
     if not destination or not departure or (vehicle_id is None and not plate):
         return jsonify(error="กรุณาระบุปลายทาง เวลาออกเดินทาง และข้อมูลรถ"), 400
@@ -48,8 +49,8 @@ def create_trip():
         return jsonify(error="ประเภทรถไม่ถูกต้อง"), 400
     if total_seats != expected_seats:
         return jsonify(error=f"รถ {vehicle_type} ต้องมี {expected_seats} ที่นั่ง"), 400
-    if fare < 0:
-        return jsonify(error="ค่าโดยสารต้องไม่ติดลบ"), 400
+    if not math.isfinite(fare) or not 0 <= fare <= 99999999.99:
+        return jsonify(error="ค่าโดยสารต้องเป็นจำนวนเงินที่ไม่ติดลบ"), 400
     con = db()
     try:
         with con.transaction():

@@ -26,6 +26,7 @@ COPY --from=builder /app/dist /usr/share/nginx/html
 
 # Custom nginx config for SPA (React Router support)
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx-security-headers.conf /etc/nginx/snippets/security-headers.conf
 
 EXPOSE 80
 
